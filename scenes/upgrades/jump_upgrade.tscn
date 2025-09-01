@@ -1,0 +1,43 @@
+[gd_scene load_steps=8 format=3 uid="uid://d3wdfqbbkxm5j"]
+
+[ext_resource type="Script" path="res://scripts/jump_upgrade.gd" id="1_0pf84"]
+[ext_resource type="Texture2D" uid="uid://cnw1dvjb1crtr" path="res://images/spritesheet_35.png" id="2_dib8e"]
+[ext_resource type="Texture2D" uid="uid://ijr4s2awv25" path="res://images/spritesheet_38.png" id="3_ob4b6"]
+[ext_resource type="Texture2D" uid="uid://ct7k3mhrsxw1m" path="res://images/spritesheet_34.png" id="4_b0g3m"]
+[ext_resource type="Texture2D" uid="uid://4bvlcy3h72ry" path="res://images/spritesheet_40.png" id="5_ycwoh"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_oamd5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_dib8e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ob4b6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_b0g3m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ycwoh")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p4ir7"]
+radius = 15.0
+
+[node name="JumpUpgrade" type="Area2D"]
+script = ExtResource("1_0pf84")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_oamd5")
+frame_progress = 0.521196
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_p4ir7")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

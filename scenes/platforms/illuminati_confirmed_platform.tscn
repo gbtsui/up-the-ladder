@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://doupbd5ep4u7w"]
+
+[ext_resource type="PackedScene" uid="uid://djbtpaqjtagav" path="res://scenes/platforms/sloped_platform.tscn" id="1_sq7ct"]
+[ext_resource type="Script" path="res://scripts/platform.gd" id="1_vqgn3"]
+[ext_resource type="PackedScene" uid="uid://d0sapckm1tinn" path="res://scenes/platforms/flat_platform.tscn" id="2_b7uec"]
+
+[node name="IlluminatiConfirmedPlatform" type="Node2D"]
+script = ExtResource("1_vqgn3")
+
+[node name="SlopedPlatform" parent="." instance=ExtResource("1_sq7ct")]
+position = Vector2(-56, 50)
+
+[node name="SlopedPlatform3" parent="." instance=ExtResource("1_sq7ct")]
+position = Vector2(-169, 157)
+
+[node name="SlopedPlatform2" parent="." instance=ExtResource("1_sq7ct")]
+position = Vector2(61, 51)
+rotation = -3.14159
+scale = Vector2(1, -1)
+
+[node name="SlopedPlatform4" parent="." instance=ExtResource("1_sq7ct")]
+position = Vector2(176, 161)
+rotation = -3.14159
+scale = Vector2(1, -1)
+
+[node name="FlatPlatform" parent="." instance=ExtResource("2_b7uec")]
+position = Vector2(0, 92)

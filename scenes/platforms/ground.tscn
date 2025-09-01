@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://dghesa6qtgfuj"]
+
+[ext_resource type="Texture2D" uid="uid://8c8ty3nkqg8h" path="res://images/spritesheet_111.png" id="1_6v6s3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2scqn"]
+size = Vector2(2476, 29)
+
+[node name="Ground" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_repeat = 2
+texture = ExtResource("1_6v6s3")
+region_enabled = true
+region_rect = Rect2(5, 0, 2480, 40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-6, 3.5)
+shape = SubResource("RectangleShape2D_2scqn")

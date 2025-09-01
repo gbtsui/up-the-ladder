@@ -1,0 +1,39 @@
+[gd_scene load_steps=7 format=3 uid="uid://cjfj31n3rpm7m"]
+
+[ext_resource type="Script" path="res://scripts/speed_upgrade.gd" id="1_5ujx0"]
+[ext_resource type="Texture2D" uid="uid://36smuf63hqpm" path="res://images/spritesheet_19.png" id="2_evopx"]
+[ext_resource type="Texture2D" uid="uid://he5mufo2je47" path="res://images/spritesheet_24.png" id="3_ili3t"]
+[ext_resource type="Texture2D" uid="uid://dgtehclruxp6t" path="res://images/spritesheet_21.png" id="4_3f2hu"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_oamd5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_evopx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ili3t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_3f2hu")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p4ir7"]
+radius = 15.0
+
+[node name="SpeedUpgrade" type="Area2D"]
+script = ExtResource("1_5ujx0")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_oamd5")
+frame_progress = 0.210671
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_p4ir7")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

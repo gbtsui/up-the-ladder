@@ -1,0 +1,405 @@
+[gd_scene load_steps=31 format=3 uid="uid://ddmc1xrqcyw56"]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_gg0we"]
+[ext_resource type="Script" path="res://scripts/player_movement_manager.gd" id="3_fsdt2"]
+[ext_resource type="Script" path="res://scripts/gravity_manager.gd" id="4_58aqp"]
+[ext_resource type="Texture2D" uid="uid://dduqx8topodmm" path="res://images/spritesheet_80.png" id="4_ypi0a"]
+[ext_resource type="Texture2D" uid="uid://xug8113hgdl" path="res://images/spritesheet_53.png" id="5_t23cu"]
+[ext_resource type="Texture2D" uid="uid://c2lreo1e4iner" path="res://images/spritesheet_09.png" id="6_r52fj"]
+[ext_resource type="Texture2D" uid="uid://bxdd6ebs2d86f" path="res://images/spritesheet_12.png" id="7_7uhy6"]
+[ext_resource type="Texture2D" uid="uid://cetc4b6jlts81" path="res://images/spritesheet_14.png" id="8_thoxf"]
+[ext_resource type="Texture2D" uid="uid://bea6a3xqa31f3" path="res://images/spritesheet_16.png" id="9_niu72"]
+[ext_resource type="Texture2D" uid="uid://br8adlcs3hcsu" path="res://images/spritesheet_83.png" id="10_l0m7w"]
+[ext_resource type="Texture2D" uid="uid://dloa04qmct4cn" path="res://images/spritesheet_90.png" id="11_dis11"]
+[ext_resource type="Texture2D" uid="uid://bkb7o32hucl0d" path="res://images/spritesheet_50.png" id="12_lxg3j"]
+[ext_resource type="Texture2D" uid="uid://brktmfdgyknjq" path="res://images/spritesheet_55.png" id="13_befvi"]
+[ext_resource type="Texture2D" uid="uid://dr6fst3h0i23n" path="res://images/spritesheet_61.png" id="14_bo1qb"]
+[ext_resource type="Script" path="res://scripts/player_animation_manager.gd" id="15_6dv8g"]
+[ext_resource type="Script" path="res://scripts/big_sword_haha.gd" id="15_svn5a"]
+[ext_resource type="Texture2D" uid="uid://dbfxmxsdbwg4m" path="res://images/spritesheet_109.png" id="16_1pt2g"]
+[ext_resource type="Texture2D" uid="uid://btokoql6r5q3r" path="res://images/ui_spritesheet_03.png" id="18_77g7a"]
+[ext_resource type="Texture2D" uid="uid://b6biq5ajmjwpk" path="res://images/ui_spritesheet_12.png" id="19_lxe1p"]
+[ext_resource type="Texture2D" uid="uid://bwy25qitrn2um" path="res://images/ui_spritesheet_06.png" id="20_0xvga"]
+[ext_resource type="Texture2D" uid="uid://biuyl0ikrondn" path="res://images/ui_spritesheet_16.png" id="21_02gd3"]
+[ext_resource type="Texture2D" uid="uid://ckk08cy43sxx5" path="res://images/ui_spritesheet_09.png" id="22_lf4qq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nofyq"]
+radius = 29.5677
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_m2a3b"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_ypi0a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_t23cu")
+}],
+"loop": true,
+"name": &"fall_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_r52fj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_7uhy6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_thoxf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_niu72")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_l0m7w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_dis11")
+}],
+"loop": true,
+"name": &"jump_up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_lxg3j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_t23cu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_befvi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_bo1qb")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_yw8qo"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"idle"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("pivot/big sword haha/CollisionShape2D:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("pivot/big sword haha:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_qwcec"]
+resource_name = "attack"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("pivot/big sword haha/CollisionShape2D:disabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.566667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("pivot/big sword haha:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.533333, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-44, 11), Vector2(50, -7), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_vqiu7"]
+resource_name = "idle"
+length = 0.5
+loop_mode = 1
+step = 0.125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"idle"]
+}
+
+[sub_resource type="Animation" id="Animation_earq0"]
+resource_name = "walk"
+step = 0.125
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mlesk"]
+_data = {
+"RESET": SubResource("Animation_yw8qo"),
+"attack": SubResource("Animation_qwcec"),
+"idle": SubResource("Animation_vqiu7"),
+"walk": SubResource("Animation_earq0")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_51s6w"]
+size = Vector2(138.25, 45)
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_gg0we")
+
+[node name="PlayerMovementManager" type="Node" parent="."]
+script = ExtResource("3_fsdt2")
+
+[node name="GravityManager" type="Node" parent="."]
+script = ExtResource("4_58aqp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_nofyq")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_m2a3b")
+animation = &"idle"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_mlesk")
+}
+
+[node name="PlayerAnimationManager" type="Node" parent="."]
+script = ExtResource("15_6dv8g")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position_smoothing_enabled = true
+
+[node name="DebugLabel" type="Label" parent="."]
+visible = false
+offset_left = 3.0
+offset_top = -16.0
+offset_right = 43.0
+offset_bottom = 7.0
+text = "text"
+
+[node name="pivot" type="Node2D" parent="."]
+
+[node name="big sword haha" type="CharacterBody2D" parent="pivot"]
+collision_layer = 5
+collision_mask = 7
+script = ExtResource("15_svn5a")
+
+[node name="Sprite2D" type="Sprite2D" parent="pivot/big sword haha"]
+position = Vector2(-25.7005, 40.4603)
+scale = Vector2(0.582126, 0.563492)
+texture = ExtResource("16_1pt2g")
+offset = Vector2(179, -23)
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pivot/big sword haha"]
+position = Vector2(118, 37)
+shape = SubResource("RectangleShape2D_51s6w")
+disabled = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="UI" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SpeedProgress" type="TextureProgressBar" parent="CanvasLayer/UI"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -196.0
+offset_right = 642.0
+grow_vertical = 0
+min_value = 50.0
+value = 75.0
+texture_over = ExtResource("18_77g7a")
+texture_progress = ExtResource("19_lxe1p")
+texture_progress_offset = Vector2(210, 60)
+
+[node name="Label" type="Label" parent="CanvasLayer/UI/SpeedProgress"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -124.0
+offset_top = -42.0
+offset_right = -67.0
+offset_bottom = 27.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="JumpsLeft" type="TextureRect" parent="CanvasLayer/UI"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -531.0
+offset_top = -355.0
+grow_horizontal = 0
+grow_vertical = 0
+texture = ExtResource("20_0xvga")
+
+[node name="Label" type="Label" parent="CanvasLayer/UI/JumpsLeft"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -199.0
+offset_top = -79.5
+offset_right = -85.0
+offset_bottom = 57.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 100
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DeathScreen" type="Control" parent="CanvasLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/DeathScreen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -600.0
+offset_top = -452.5
+offset_right = 600.0
+offset_bottom = 452.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("21_02gd3")
+
+[node name="HomeButton" type="Button" parent="CanvasLayer/DeathScreen"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -800.0
+offset_top = -504.0
+offset_right = -515.0
+offset_bottom = -237.0
+grow_horizontal = 0
+grow_vertical = 0
+icon = ExtResource("22_lf4qq")
+flat = true
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/DeathScreen"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0, 0, 0, 0.709804)
+
+[node name="Label" type="Label" parent="CanvasLayer/DeathScreen"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.558
+anchor_right = 0.5
+anchor_bottom = 0.558
+offset_left = -218.0
+offset_top = 21.36
+offset_right = 190.0
+offset_bottom = 107.36
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.190565
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 70
+text = "asdf"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="CanvasLayer/DeathScreen/HomeButton" to="." method="_on_home_button_pressed"]

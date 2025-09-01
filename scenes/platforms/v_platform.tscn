@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://bnw5dpl1403p6"]
+
+[ext_resource type="Script" path="res://scripts/platform.gd" id="1_omjgw"]
+[ext_resource type="PackedScene" uid="uid://djbtpaqjtagav" path="res://scenes/platforms/sloped_platform.tscn" id="1_xiuth"]
+
+[node name="VPlatform" type="Node2D"]
+script = ExtResource("1_omjgw")
+
+[node name="SlopedPlatform" parent="." instance=ExtResource("1_xiuth")]
+position = Vector2(63, 2)
+
+[node name="SlopedPlatform2" parent="." instance=ExtResource("1_xiuth")]
+position = Vector2(-62, 0)
+rotation = -3.14159
+scale = Vector2(1, -1)

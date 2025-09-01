@@ -1,0 +1,306 @@
+[gd_scene load_steps=11 format=3 uid="uid://dcg160lnf45xn"]
+
+[ext_resource type="Script" path="res://world_manager.gd" id="1_qatak"]
+[ext_resource type="PackedScene" uid="uid://ddmc1xrqcyw56" path="res://player.tscn" id="1_yvsjk"]
+[ext_resource type="PackedScene" uid="uid://dghesa6qtgfuj" path="res://scenes/platforms/ground.tscn" id="7_5ckp7"]
+[ext_resource type="PackedScene" uid="uid://dvnk4ge0iy5kf" path="res://scenes/ui/pause_menu.tscn" id="8_mcv24"]
+[ext_resource type="Script" path="res://scripts/boolet_pool.gd" id="9_0tf8a"]
+[ext_resource type="Script" path="res://scripts/platform_pool.gd" id="10_xkbfc"]
+[ext_resource type="Script" path="res://scripts/platform_spawner.gd" id="11_5uk8w"]
+[ext_resource type="Script" path="res://scripts/angel_spawner.gd" id="11_rmshf"]
+[ext_resource type="Texture2D" uid="uid://by5tln4nb31ee" path="res://images/ui_spritesheet_20.png" id="11_xp0c4"]
+[ext_resource type="PackedScene" uid="uid://jgl2v48qrq40" path="res://scenes/goober_walls.tscn" id="12_pt4sg"]
+
+[node name="World" type="Node2D"]
+script = ExtResource("1_qatak")
+
+[node name="UiSpritesheet20" type="Sprite2D" parent="."]
+position = Vector2(-7, -186)
+texture = ExtResource("11_xp0c4")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="PauseMenu" parent="CanvasLayer" instance=ExtResource("8_mcv24")]
+visible = false
+
+[node name="Ground" parent="." instance=ExtResource("7_5ckp7")]
+position = Vector2(-9, 10)
+
+[node name="PlatformContainer" type="Node2D" parent="."]
+position = Vector2(-1186, -1846)
+
+[node name="PlatformPool" type="Node" parent="."]
+script = ExtResource("10_xkbfc")
+
+[node name="PlatformSpawner" type="Node" parent="." node_paths=PackedStringArray("platform_pool")]
+script = ExtResource("11_5uk8w")
+platform_pool = NodePath("../PlatformPool")
+
+[node name="GooberWalls" parent="." instance=ExtResource("12_pt4sg")]
+position = Vector2(-6, -339)
+
+[node name="Node" type="Node2D" parent="."]
+position = Vector2(0, -5000)
+
+[node name="Label" type="Label" parent="Node"]
+offset_left = 1100.0
+offset_right = 3300.0
+offset_bottom = 8581.0
+rotation = -3.14159
+theme_override_colors/font_color = Color(0.868985, 0.868985, 0.868985, 1)
+theme_override_font_sizes/font_size = 40
+text = "The Myth of Sisyphus
+by Albert Camus
+The gods had condemned Sisyphus to ceaselessly rolling a rock to the top of a
+mountain, whence the stone would fall back of its own weight. They had thought
+with some reason that there is no more dreadful punishment than futile and hopeless
+labor.
+If one believes Homer, Sisyphus was the wisest and most prudent of mortals.
+According to another tradition, however, he was disposed to practice the profession
+of highwayman. I see no contradiction in this. Opinions differ as to the reasons why
+he became the futile laborer of the underworld. To begin with, he is accused of a
+certain levity in regard to the gods. He stole their secrets. Egina, the daughter of
+Esopus, was carried off by Jupiter. The father was shocked by that disappearance
+and complained to Sisyphus. He, who knew of the abduction, offered to tell about it
+on condition that Esopus would give water to the citadel of Corinth. To the celestial
+thunderbolts he preferred the benediction of water. He was punished for this in the
+underworld. Homer tells us also that Sisyphus had put Death in chains. Pluto could
+not endure the sight of his deserted, silent empire. He dispatched the god of war,
+who liberated Death from the hands of her conqueror.
+It is said that Sisyphus, being near to death, rashly wanted to test his wife’s love. He
+ordered her to cast his unburied body into the middle of the public square. Sisyphus
+woke up in the underworld. And there, annoyed by an obedience so contrary to
+human love, he obtained from Pluto permission to return to earth in order to
+chastise his wife. But when he had seen again the face of this world, enjoyed water
+and sun, warm stones and the sea, he no longer wanted to go back to the infernal
+darkness. Recalls, signs of anger, warnings were of no avail. Many years more he
+lived facing the curve of the gulf, the sparkling sea, and the smiles of earth. A decree
+of the gods was necessary. Mercury came and seized the impudent man by the collar
+and, snatching him from his joys, lead him forcibly back to the underworld, where
+his rock was ready for him.
+You have already grasped that Sisyphus is the absurd hero. He is, as much through
+his passions as through his torture. His scorn of the gods, his hatred of death, and
+his passion for life won him that unspeakable penalty in which the whole being is
+exerted toward accomplishing nothing. This is the price that must be paid for the
+passions of this earth. Nothing is told us about Sisyphus in the underworld. Myths
+are made for the imagination to breathe life into them. As for this myth, one sees
+merely the whole effort of a body straining to raise the huge stone, to roll it, and
+push it up a slope a hundred times over; one sees the face screwed up, the cheek
+tight against the stone, the shoulder bracing the clay-covered mass, the foot wedging
+it, the fresh start with arms outstretched, the wholly human security of two earthclotted hands. At the very end of his long effort measured by skyless space and time
+without depth, the purpose is achieved. Then Sisyphus watches the stone rush down
+in a few moments toward the lower world whence he will have to push it up again
+toward the summit. He goes back down to the plain. 
+It is during that return, that pause, that Sisyphus interests me. A face that toils so
+close to stones is already stone itself! I see that man going back down with a heavy
+yet measured step toward the torment of which he will never know the end. That
+hour like a breathing-space which returns as surely as his suffering, that is the hour
+of consciousness. At each of those moments when he leaves the heights and
+gradually sinks toward the lairs of the gods, he is superior to his fate. He is stronger
+than his rock.
+If this myth is tragic, that is because its hero is conscious. Where would his torture
+be, indeed, if at every step the hope of succeeding upheld him? The workman of
+today works everyday in his life at the same tasks, and his fate is no less absurd. But
+it is tragic only at the rare moments when it becomes conscious. Sisyphus,
+proletarian of the gods, powerless and rebellious, knows the whole extent of his
+wretched condition: it is what he thinks of during his descent. The lucidity that was
+to constitute his torture at the same time crowns his victory. There is no fate that can
+not be surmounted by scorn.
+If the descent is thus sometimes performed in sorrow, it can also take place in joy.
+This word is not too much. Again I fancy Sisyphus returning toward his rock, and
+the sorrow was in the beginning. When the images of earth cling too tightly to
+memory, when the call of happiness becomes too insistent, it happens that
+melancholy arises in man’s heart: this is the rock’s victory, this is the rock itself. The
+boundless grief is too heavy to bear. These are our nights of Gethsemane. But
+crushing truths perish from being acknowledged. Thus, Oedipus at the outset obeys
+fate without knowing it. But from the moment he knows, his tragedy begins. Yet at
+the same moment, blind and desperate, he realizes that the only bond linking him to
+the world is the cool hand of a girl. Then a tremendous remark rings out: “Despite
+so many ordeals, my advanced age and the nobility of my soul make me conclude
+that all is well.” Sophocles’ Oedipus, like Dostoevsky’s Kirilov, thus gives the recipe
+for the absurd victory. Ancient wisdom confirms modern heroism.
+One does not discover the absurd without being tempted to write a manual of
+happiness. “What!—by such narrow ways—?” There is but one world, however.
+Happiness and the absurd are two sons of the same earth. They are inseparable. It
+would be a mistake to say that happiness necessarily springs from the absurd.
+Discovery. It happens as well that the felling of the absurd springs from happiness.
+“I conclude that all is well,” says Oedipus, and that remark is sacred. It echoes in the
+wild and limited universe of man. It teaches that all is not, has not been, exhausted.
+It drives out of this world a god who had come into it with dissatisfaction and a
+preference for futile suffering. It makes of fate a human matter, which must be
+settled among men.
+All Sisyphus’ silent joy is contained therein. His fate belongs to him. His rock is a
+thing. Likewise, the absurd man, when he contemplates his torment, silences all the
+idols. In the universe suddenly restored to its silence, the myriad wondering little
+voices of the earth rise up. Unconscious, secret calls, invitations from all the faces,
+they are the necessary reverse and price of victory. There is no sun without shadow,
+and it is essential to know the night. The absurd man says yes and his efforts will
+henceforth be unceasing. If there is a personal fate, there is no higher destiny, or at
+least there is, but one which he concludes is inevitable and despicable. For the rest,
+he knows himself to be the master of his days. At that subtle moment when man
+glances backward over his life, Sisyphus returning toward his rock, in that slight
+pivoting he contemplates that series of unrelated actions which become his fate,
+created by him, combined under his memory’s eye and soon sealed by his death.
+Thus, convinced of the wholly human origin of all that is human, a blind man eager 
+to see who knows that the night has no end, he is still on the go. The rock is still
+rolling.
+I leave Sisyphus at the foot of the mountain! One always finds one’s burden again.
+But Sisyphus teaches the higher fidelity that negates the gods and raises rocks. He
+too concludes that all is well. This universe henceforth without a master seems to
+him neither sterile nor futile. Each atom of that stone, each mineral flake of that
+night filled mountain, in itself forms a world. The struggle itself toward the heights is
+enough to fill a man’s heart. One must imagine Sisyphus happy.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+imagine getting this far lmao"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Label2" type="Label" parent="Node"]
+offset_left = -1024.0
+offset_top = -40000.0
+offset_right = 1078.0
+offset_bottom = -24109.0
+theme_override_colors/font_color = Color(0.894922, 0.894922, 0.894922, 1)
+theme_override_font_sizes/font_size = 70
+text = "Xianxia (traditional Chinese: 仙俠; simplified Chinese: 仙侠; pinyin: xiānxiá; lit. 'immortal heroes') is a genre of Chinese fantasy heavily inspired by Chinese mythology and influenced by philosophies of Taoism, Chan Buddhism, Confucianism, Chinese martial arts, traditional Chinese medicine, Chinese folk religion, Chinese alchemy, other traditional elements of Chinese culture,[1] and the wuxia genre.
+
+Protagonists of xianxia stories are often practitioners or cultivators of immortality and supernatural powers, or else are transcendent beings xiān (仙) already possessing such powers to varying degrees. Antagonists have similar powers, and often belong to either the yao tribe (i.e. fae tribe) or mo (i.e. demon tribe) or similar category of inhuman sentient beings. Persons in the xianxia genre manifest superhuman talents or physics-defying superpowers such as flight/levitation, teleportation, telekinesis, divination/soul flight, shapeshifting, materializing objects and force fields, manipulation of energy and the elements, etc., akin to other high fantasy genres such as the sword and sorcery Western literatures.
+
+Concepts from traditional Chinese philosophies such as internal alchemy and external alchemy feature in this genre—deities, immortals, yaoguai, demons and ghosts all engage in meditative practices and the consumption of rare substances or creatures to improve their skills or to augment their power. Action tends to take place across multiple realms, the number of which depends on the author or the world in question, but this usually includes the immortal plane, the mortal realm, and in the underworld. The xianxia genre also tends to feature the existence of magical creatures who do not belong to either the yao or mo category, as well as supernatural artefacts capable of upending the status quo.
+
+Etymology
+Main article: Xian (Taoism)
+The characters forming xianxia are xiān (仙) and xiá (侠). A xian is a being from Chinese mythology, particularly from Taoist legends, that can be one or more of these things: a powerful spirit, a god, a zhenren, and/or someone who has obtained immortality or extraordinary longevity through self-cultivation to become a transcendent being.[citation needed]
+
+Xiá is usually translated as 'hero' or 'vigilante', but specifically implies a person who is brave, chivalrous, righteous and defiant.[1] The character was originally used as one of the characters in the word wuxia and was transferred to the word xianxia to make it apparent that the modern xianxia genre was inspired by the popularity and several other elements, including powers gained from qi manipulation, of wuxia.
+
+Characteristics
+The stories usually revolve around the adventure/growth of a magical practitioner or a mortal person who gets entangled in supernatural affairs, and include elements such as gods and immortals, spirits, demons, ghosts and mythical creatures. These stories are usually \"Chinese fantasy rooted in...Taoism, Buddhism\", other Chinese mythological elements and tropes,[2] and shenmo fiction.
+
+Cultivation
+The xianxia genre also includes the popular subgenre known as \"cultivation\" or \"training\" (Chinese: 修炼/修煉; pinyin: xiūliàn; 修真; xiūzhēn; 'training to reach the \"True\" state'; 修行; xiūxíng; 'training as an ascetic monk'; 修仙; xiūxiān; 'training to become a xian (immortal)'). In the 21st century, this subgenre became popular with the advent of online publishing, with sites such as Qidian.com,[3] Zongheng.com, and 17k.com giving a platform for authors to reach wide audiences with high-volume, serialized content. It was popularized outside of China primarily by fan translations in the early 2000s. Novels such as Stellar Transformations, Coiling Dragon, Martial God Asura, and I Shall Seal the Heavens led to a boom in such fan translations.[4] This genre is also a staple of Chinese television shows, films, manhua (comics), donghua (animation), and games.
+
+In these stories protagonists are usually \"cultivators\" or \"practitioners\" (修心者; xiūxīnzhě; 修士; xiūshì; or 修仙者; xiūxiānzhě) who seek to become immortal beings called xian. Along the way, they attain eternal life, supernatural powers, and incredible levels of strength. The fictional theme of cultivation or immortal arts practice in xianxia is heavily based on the real-life meditation practice of qigong.
+
+Chinese xianxia web novels of the often contain action themes[5] and are one of the most popular genres among male readers[citation needed]. Such as the Web Novel then adapted to Donghua\"A Record of Mortal's Journey to Immortality\" by Wang Yu .[6][7] There are novels with stories featuring female cultivators gaining popularity that could be popular with female readers.[8]
+
+History
+There are many ancient Chinese texts that could be classified as xianxia, such as the Classic of Mountains and Seas from the Warring States period.[9] Xianxia novels were popularized during the Republic of China period, but it was the 1932 novel Legend of the Swordsmen of the Mountains of Shu that sparked the modern popularity of the genre.[10]
+
+In the 2010s and 2020s, many wuxia and xianxia novels have discussed topics such as neoliberalism and alternatives to what is seen as a stagnant world order brought about by magic and/or religious organizations.[3]
+
+Films and television
+Perhaps one of the earliest successful xianxia films was the 1983 Hong Kong film Zu Warriors from the Magic Mountain, which was followed up by the 2001 film The Legend of Zu.[11]
+
+Overall, television shows are more numerous than films when it comes to xianxia adaptations.[12]
+
+Some of the most popular and successful Chinese TV series in recent times are of the xianxia genre, such as Ashes of Love, The Journey of Flower, Eternal Love, The Untamed, Love Between Fairy and Devil and Till The End Of The Moon.[13][14] It is worth noting these notable dramas are adapted from popular novels published on the website Jinjiang Literature City. In addition, there are also dramas adapted from popular video games such as Chinese Paladin, Chinese Paladin 3 and Swords of Legends.[15] The already existing fandom of xianxia source material has led to increased exposure and anticipation.
+
+Relationship with other genres
+Xianxia is often compared to the wuxia genre, and the two share many similarities – both being set in a quasi-historical ancient China, featuring larger-than-life human protagonists, and struggles between good and evil. The main difference is that xianxia generally has much more metaphysical themes. The genre has a heavier focus on spiritual growth and mastery of superpowers, pursuit for eternal existence, fates and reincarnations, multiple realms of reality, and interaction with legendary creatures and spirits. Wuxia, by contrast, is grounded in the human world with few supernatural elements and mainly emphasizes martial arts, personal vendetta, treasure hunting, social justice,[3] radical politics,[3] and power struggles.
+
+Other variants of similar Chinese high fantasy exist as well, such as shenmo, which genearally refers high fantasy works that focuses more on deities, demons and other supernatural beings rather than humans; xuanhuan (玄幻; 'mysterious fantasy') generally refers to high-magic fantasy works that dispense with Taoist elements and have a less realistic setting; and qihuan (奇幻; 'strange fantasy' or 'exotic fantasy') are Chinese works set in a more explicitly Western-style fantasy setting, although generally keeping a Chinese mythological influence.[16]
+
+Influences
+As xianxia novels have become more popular worldwide, other genres have been influenced by it, such as progression fantasy and litRPG. Authors such as Will Wight (Cradle) and Andrew Rowe (Arcane Ascension) draw on common themes found in xianxia.[better source needed][17][18]"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="BooletPool" type="Node" parent="."]
+script = ExtResource("9_0tf8a")
+
+[node name="AngelSpawner" type="Node" parent="."]
+script = ExtResource("11_rmshf")
+
+[node name="Player" parent="." instance=ExtResource("1_yvsjk")]
+position = Vector2(-6, -337)
+
+[node name="Label" type="Label" parent="."]
+top_level = true
+offset_left = -932.0
+offset_top = -207.0
+offset_right = -475.0
+offset_bottom = -80.0
+theme_override_colors/font_color = Color(0, 0.619608, 0, 1)
+text = "just a quick tip!
+if you ever get stuck,
+just use your sword.
+it can kill the shadows of eldritch incomprehensible beings,
+but it can also get you out of a tight spot!"
+
+[node name="Label2" type="Label" parent="."]
+offset_left = -327.0
+offset_top = -19201.0
+offset_right = 56.0
+offset_bottom = -18892.0
+rotation = -3.14159
+theme_override_colors/font_color = Color(1, 0, 1, 1)
+text = "you know what we never really think about?
+why do we do what we do?
+is it for some higher goal?
+or do we simply endlessly climb the tower until we're fallen like the demons that hunt us down?
+
+what is hell?
+is it this?
+have i created a simulation of what it's like to burn in flame?
+yet it does not burn
+but we simply labor on endlessly"
+autowrap_mode = 2
+
+[node name="Label3" type="Label" parent="."]
+offset_left = 378.0
+offset_top = -23085.0
+offset_right = 761.0
+offset_bottom = -22776.0
+rotation = -3.14159
+theme_override_colors/font_color = Color(1, 0, 1, 1)
+text = "cultivating endlessly until we can defeat any demon we face, right?
+maybe at some point we'll be able to outrun all of them?
+i see you, taoist"
+autowrap_mode = 2

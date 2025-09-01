@@ -1,0 +1,68 @@
+[gd_scene load_steps=4 format=3 uid="uid://dn61q5sl17usc"]
+
+[ext_resource type="Script" path="res://scripts/platform.gd" id="1_4he8g"]
+[ext_resource type="PackedScene" uid="uid://d0sapckm1tinn" path="res://scenes/platforms/flat_platform.tscn" id="1_xb820"]
+[ext_resource type="PackedScene" uid="uid://djbtpaqjtagav" path="res://scenes/platforms/sloped_platform.tscn" id="2_esptj"]
+
+[node name="RokuPlatform" type="Node2D"]
+script = ExtResource("1_4he8g")
+
+[node name="FlatPlatform" parent="." instance=ExtResource("1_xb820")]
+position = Vector2(2, -4)
+
+[node name="FlatPlatform2" parent="." instance=ExtResource("1_xb820")]
+position = Vector2(-123, -1)
+
+[node name="FlatPlatform3" parent="." instance=ExtResource("1_xb820")]
+position = Vector2(131, -7)
+
+[node name="FlatPlatform7" parent="." instance=ExtResource("1_xb820")]
+position = Vector2(6, 384)
+
+[node name="FlatPlatform8" parent="." instance=ExtResource("1_xb820")]
+position = Vector2(-119, 387)
+
+[node name="FlatPlatform9" parent="." instance=ExtResource("1_xb820")]
+position = Vector2(135, 381)
+
+[node name="FlatPlatform10" parent="." instance=ExtResource("1_xb820")]
+position = Vector2(207, 181)
+rotation = -1.5708
+
+[node name="FlatPlatform11" parent="." instance=ExtResource("1_xb820")]
+position = Vector2(210, 310)
+rotation = -1.5708
+
+[node name="FlatPlatform12" parent="." instance=ExtResource("1_xb820")]
+position = Vector2(208, 54)
+rotation = -1.5708
+
+[node name="FlatPlatform13" parent="." instance=ExtResource("1_xb820")]
+position = Vector2(-195, 193)
+rotation = -1.5708
+
+[node name="FlatPlatform14" parent="." instance=ExtResource("1_xb820")]
+position = Vector2(-192, 322)
+rotation = -1.5708
+
+[node name="FlatPlatform15" parent="." instance=ExtResource("1_xb820")]
+position = Vector2(-194, 66)
+rotation = -1.5708
+
+[node name="FlatPlatform4" parent="." instance=ExtResource("1_xb820")]
+position = Vector2(-69, 169)
+
+[node name="FlatPlatform5" parent="." instance=ExtResource("1_xb820")]
+position = Vector2(62, 169)
+
+[node name="FlatPlatform6" parent="." instance=ExtResource("1_xb820")]
+position = Vector2(-35, 95)
+rotation = -2.35619
+
+[node name="SlopedPlatform" parent="." instance=ExtResource("2_esptj")]
+position = Vector2(-90, 275)
+
+[node name="SlopedPlatform2" parent="." instance=ExtResource("2_esptj")]
+position = Vector2(84, 274)
+rotation = -3.14159
+scale = Vector2(1, -1)

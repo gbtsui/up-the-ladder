@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://jgl2v48qrq40"]
+
+[ext_resource type="Script" path="res://scripts/goober_walls.gd" id="1_4nppd"]
+[ext_resource type="PackedScene" uid="uid://dghesa6qtgfuj" path="res://scenes/platforms/ground.tscn" id="1_aafjn"]
+
+[node name="GooberWalls" type="CharacterBody2D"]
+script = ExtResource("1_4nppd")
+
+[node name="Ground" parent="." instance=ExtResource("1_aafjn")]
+position = Vector2(-1100, 0)
+rotation = 1.5708
+
+[node name="Ground2" parent="." instance=ExtResource("1_aafjn")]
+position = Vector2(1100, 0)
+rotation = -1.5708

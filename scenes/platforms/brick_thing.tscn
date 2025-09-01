@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://djn6s2ogodgfl"]
+
+[ext_resource type="PackedScene" uid="uid://7e1haffywwdo" path="res://scenes/platforms/brick.tscn" id="1_a3jis"]
+[ext_resource type="Script" path="res://scripts/platform.gd" id="1_dlhle"]
+[ext_resource type="PackedScene" uid="uid://d0sapckm1tinn" path="res://scenes/platforms/flat_platform.tscn" id="2_17i0x"]
+[ext_resource type="PackedScene" uid="uid://djbtpaqjtagav" path="res://scenes/platforms/sloped_platform.tscn" id="3_ceirp"]
+
+[node name="BrickThing" type="Node2D"]
+script = ExtResource("1_dlhle")
+
+[node name="Brick" parent="." instance=ExtResource("1_a3jis")]
+position = Vector2(-2, -3)
+
+[node name="FlatPlatform" parent="." instance=ExtResource("2_17i0x")]
+position = Vector2(-117, 60)
+
+[node name="Brick2" parent="." instance=ExtResource("1_a3jis")]
+position = Vector2(-239, 114)
+
+[node name="SlopedPlatform" parent="." instance=ExtResource("3_ceirp")]
+position = Vector2(-118, 117)
+
+[node name="SlopedPlatform2" parent="." instance=ExtResource("3_ceirp")]
+position = Vector2(113, -9)
+rotation = -3.14159
+scale = Vector2(1, -1)

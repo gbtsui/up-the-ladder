@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://7e1haffywwdo"]
+
+[ext_resource type="Texture2D" uid="uid://bplvalm0eoqjb" path="res://images/spritesheet_117.png" id="1_vihd1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rvq37"]
+size = Vector2(115, 121)
+
+[node name="Brick" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_vihd1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, 1.5)
+shape = SubResource("RectangleShape2D_rvq37")
